@@ -5,7 +5,7 @@
 float func_z2(int i);
 
 int main() {
-    setlocale(LC_ALL, ".32");
+    setlocale(LC_ALL, "RU");
 
     int choice;
 
@@ -16,19 +16,32 @@ int main() {
         printf("3 - Задание 3 (вариант 6)\n");
         printf("0 - Выход\n");
         printf("Ваш выбор: ");
-        scanf("%d", &choice);
+
+        if (scanf("%d", &choice) != 1) {
+            printf("Ошибка ввода пункта меню.\n");
+            choice = -1;
+            continue;
+        }
 
         if (choice == 1) {
             float A[10];
             float orig[10];
             float temp;
+            int input_ok = 1;
 
             // Ввод массива
             for (int i = 0; i < 10; i++) {
                 printf("a[%d] = ", i + 1);
-                scanf("%f", &temp);
+                if (scanf("%f", &temp) != 1) {
+                    printf("Ошибка ввода элемента.\n");
+                    input_ok = 0;
+                    break;
+                }
                 A[i] = temp;
                 orig[i] = temp;
+            }
+            if (!input_ok) {
+                continue;
             }
 
             // Преобразование (пример: удвоение)
@@ -78,7 +91,10 @@ int main() {
         } else if (choice == 3) {
             int n;
             printf("Введите количество элементов n: ");
-            scanf("%d", &n);
+            if (scanf("%d", &n) != 1) {
+                printf("Ошибка ввода количества элементов.\n");
+                continue;
+            }
 
             if (n <= 0 || n > 1000) {
                 printf("Некорректный размер массива.\n");
@@ -86,9 +102,17 @@ int main() {
             }
 
             int arr[1000];
+            int input_ok = 1;
             for (int i = 0; i < n; i++) {
                 printf("arr[%d] = ", i);
-                scanf("%d", &arr[i]);
+                if (scanf("%d", &arr[i]) != 1) {
+                    printf("Ошибка ввода элемента массива.\n");
+                    input_ok = 0;
+                    break;
+                }
+            }
+            if (!input_ok) {
+                continue;
             }
 
             // Поиск 1-го и 2-го отрицательных элементов
@@ -132,10 +156,10 @@ int main() {
     return 0;
 }
 
-// Вычисление элемента для Задания 2
+// Вариант 6: y = x^3 - 4x^2 + 2 на [1; 3]
 float func_z2(int i) {
-    float a = -5.0f;
-    float b = 5.0f;
+    float a = 1.0f;
+    float b = 3.0f;
     float x = a + (b - a) * i / 99.0f;
-    return sinf(x) + 0.5f * x;
+    return x * x * x - 4.0f * x * x + 2.0f;
 }
