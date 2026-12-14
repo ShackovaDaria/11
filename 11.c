@@ -8,6 +8,7 @@ int main() {
     setlocale(LC_ALL, "RU");
 
     int choice;
+    char ch;
 
     do {
         printf("\n=== МЕНЮ ===\n");
@@ -19,6 +20,9 @@ int main() {
 
         if (scanf("%d", &choice) != 1) {
             printf("Ошибка ввода пункта меню.\n");
+            do {
+                scanf("%c", &ch);
+            } while (ch != '\n');
             choice = -1;
             continue;
         }
@@ -34,34 +38,32 @@ int main() {
                 printf("a[%d] = ", i + 1);
                 if (scanf("%f", &temp) != 1) {
                     printf("Ошибка ввода элемента.\n");
+                    do {
+                        scanf("%c", &ch);
+                    } while (ch != '\n');
                     input_ok = 0;
                     break;
                 }
                 A[i] = temp;
                 orig[i] = temp;
             }
-            if (!input_ok) {
-                continue;
-            }
+            if (!input_ok) continue;
 
             // Преобразование (пример: удвоение)
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 10; i++)
                 A[i] = A[i] * 2.0f;
-            }
 
             // Вывод таблицы
             printf("\n| индекс | исходное значение | новое значение |\n");
             printf("|--------|-------------------|----------------|\n");
-            for (int i = 0; i < 10; i++) {
+            for (int i = 0; i < 10; i++)
                 printf("| %6d | %17.4f | %14.4f |\n", i, orig[i], A[i]);
-            }
 
-            // Среднее арифметическое
+            // Среднее арифметическое исходного массива
             float sum = 0.0f;
-            for (int i = 0; i < 10; i++) {
-                sum += A[i];
-            }
-            printf("\nСреднее арифметическое: %.4f\n", sum / 10.0f);
+            for (int i = 0; i < 10; i++)
+                sum += orig[i];
+            printf("\nСреднее арифметическое исходного массива: %.4f\n", sum / 10.0f);
 
         } else if (choice == 2) {
             float B[100];
@@ -80,9 +82,8 @@ int main() {
             }
 
             float pos_avg = 0.0f;
-            if (pos_count > 0) {
+            if (pos_count > 0)
                 pos_avg = pos_sum / pos_count;
-            }
 
             printf("\nМассив B; накопленное (+): %.4f, накопленное (-): %.4f; "
                    "кол-во (+): %d, кол-во (-): %d; среднее (+): %.4f\n",
@@ -93,6 +94,9 @@ int main() {
             printf("Введите количество элементов n: ");
             if (scanf("%d", &n) != 1) {
                 printf("Ошибка ввода количества элементов.\n");
+                do {
+                    scanf("%c", &ch);
+                } while (ch != '\n');
                 continue;
             }
 
@@ -107,13 +111,14 @@ int main() {
                 printf("arr[%d] = ", i);
                 if (scanf("%d", &arr[i]) != 1) {
                     printf("Ошибка ввода элемента массива.\n");
+                    do {
+                        scanf("%c", &ch);
+                    } while (ch != '\n');
                     input_ok = 0;
                     break;
                 }
             }
-            if (!input_ok) {
-                continue;
-            }
+            if (!input_ok) continue;
 
             // Поиск 1-го и 2-го отрицательных элементов
             int first_neg = -1;
@@ -121,9 +126,9 @@ int main() {
 
             for (int i = 0; i < n; i++) {
                 if (arr[i] < 0) {
-                    if (first_neg == -1) {
+                    if (first_neg == -1)
                         first_neg = i;
-                    } else {
+                    else {
                         second_neg = i;
                         break;
                     }
